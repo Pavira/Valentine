@@ -1,0 +1,173 @@
+import { useState } from "react";
+import moment1 from "../assets/moment1.jpeg";
+import moment2 from "../assets/moment2.jpeg";
+import moment3 from "../assets/moment3.jpeg";
+import moment4 from "../assets/moment4.jpeg";
+import moment5 from "../assets/moment5.jpeg";
+import moment6 from "../assets/moment6.jpeg";
+import moment7 from "../assets/moment7.jpeg";
+import moment8 from "../assets/moment8.jpeg";
+import moment9 from "../assets/moment9.jpeg";
+
+const girlfriendName = "My Monu";
+const yourName = "Pavi";
+
+const timelineMoments = [
+  {
+    title: "First Hello",
+    story:
+      "The day we first talked, everything felt unexpectedly easy and warm.",
+    image: moment1,
+    focusY: 45,
+    zoom: 1.12,
+  },
+  {
+    title: "First Long Chat",
+    story:
+      "Hours passed like minutes, and I knew I never wanted that conversation to end.",
+    image: moment2,
+    focusY: 80,
+    zoom: 2,
+  },
+  {
+    title: "First Date",
+    story:
+      "I was nervous, you were glowing, and the whole world felt softer around us.",
+    image: moment3,
+    focusY: 40,
+    zoom: 1.1,
+  },
+  {
+    title: "First Laugh Attack",
+    story: "We laughed so much that I forgot every worry I carried that day.",
+    image: moment4,
+    focusY: 52,
+    zoom: 1.05,
+  },
+  {
+    title: "Our Favorite Place",
+    story:
+      "Wherever we are together somehow became my favorite place in the world.",
+    image: moment5,
+    focusY: 50,
+    zoom: 1.06,
+  },
+  {
+    title: "The Hard Day Hug",
+    story:
+      "You held me close and reminded me that love makes us stronger than fear.",
+    image: moment6,
+    focusY: 42,
+    zoom: 1.1,
+  },
+  {
+    title: "Dreaming Ahead",
+    story:
+      "We started planning tiny details of a big future, and it felt exactly right.",
+    image: moment7,
+    focusY: 50,
+    zoom: 1.07,
+  },
+  {
+    title: "This Moment",
+    story:
+      "Every step brought me here, to ask you the most important question of my life.",
+    image: moment8,
+    focusY: 38,
+    zoom: 1.12,
+  },
+  {
+    title: "Always Us",
+    story:
+      "No matter where life takes us, my favorite journey will always be with you.",
+    image: moment9,
+    focusY: 48,
+    zoom: 1.08,
+  },
+];
+
+export default function App() {
+  const [accepted, setAccepted] = useState(false);
+
+  return (
+    <div className="page">
+      <div className="bg-orb orb-one" />
+      <div className="bg-orb orb-two" />
+      <div className="bg-grid" />
+
+      <main className="container">
+        <section
+          className="hero reveal"
+          style={{ "--delay": "0.1s" } as React.CSSProperties}
+        >
+          <p className="eyebrow">For {girlfriendName}</p>
+          <h1>The Best Part of My Life Is You</h1>
+          <p className="lead">
+            Every day with you feels like home, adventure, and peace all at
+            once. You are my favorite person, my safest place, and my brightest
+            future.
+          </p>
+        </section>
+
+        <section
+          className="timeline reveal"
+          style={{ "--delay": "0.35s" } as React.CSSProperties}
+        >
+          <div className="timeline-header">
+            <p>Chapter by chapter</p>
+            <h2>Love Story Timeline</h2>
+          </div>
+          <div className="timeline-grid">
+            {timelineMoments.map((moment, index) => (
+              <div
+                key={moment.title}
+                className={`timeline-item ${index % 2 === 0 ? "left" : "right"}`}
+              >
+                <figure className="timeline-media">
+                  <img
+                    src={moment.image}
+                    alt={moment.title}
+                    loading="lazy"
+                    style={{
+                      objectPosition: `50% ${moment.focusY}%`,
+                      transform: `scale(${moment.zoom})`,
+                    }}
+                  />
+                </figure>
+                <article className="timeline-copy">
+                  <div className="timeline-moment">
+                    <p className="timeline-step">Moment {index + 1}</p>
+                    <h3>{moment.title}</h3>
+                  </div>
+                  <p>{moment.story}</p>
+                </article>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="proposal reveal"
+          style={{ "--delay": "0.6s" } as React.CSSProperties}
+        >
+          <p className="question">
+            Will you make me the luckiest person alive?
+          </p>
+          <h2>Will you marry me?</h2>
+          {!accepted ? (
+            <button type="button" onClick={() => setAccepted(true)}>
+              Yes, forever
+            </button>
+          ) : (
+            <p className="accepted">
+              She said yes.
+              <br />
+              This is the start of our forever.
+            </p>
+          )}
+          <p className="signature">{yourName}</p>
+        </section>
+      </main>
+    </div>
+  );
+}
